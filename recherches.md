@@ -53,7 +53,7 @@
 | Entangloporteur à l'écran | fréquence : Private 243,23, champ 215,118, `text`, touche 257 ; faces : bouton 112,19, onglet gaz 122,86, « effacer » 278,117, éjection 278,28 ; l'icône du voisin montre quelle face | testé |
 | Faces Mekanism à l'écran | bouton 539,289 ; haut 641,342, gauche 618,365, avant 641,365, droite 664,365, arrière 618,388, bas 641,388 ; onglets y 328/356/384. Cycle entrée→sortie→E/S→énergie→(extra)→rien | testé |
 
-| Lave dans un réservoir | poser le `basic_fluid_tank` en 8204,68,8108, seau : creuset 8205/8207,69,8108 → clic sur le réservoir (~12 000 mB/min), casser (garde le contenu), reposer accroupi ; éjection : configurateur accroupi | testé |
+| Lave dans un réservoir | poser le `basic_fluid_tank` en 8204,68,8108, seau : creuset 8205/8207,69,8108 → clic sur le réservoir (~12 000 mB/min), casser (garde tout), reposer accroupi ; éjection : configurateur accroupi | testé |
 
 | Alliage éclipse | goo T4 sur bloc de netherite (~4 min, 4 bruts) → four. En service (`zones/goo.md`) | testé |
 | Celestigem | goo T3 nourrie d'une perle d'ender, contre un bloc de diamant : minerai en ~4 min, pioche → 3-4 gemmes. Verrues : 1 `nether_prediction` + 1 champignon rouge → 4 | testé |
@@ -62,13 +62,12 @@
 | Manasteel | jeter 1 fer dans le bassin 8181,68,8206 | testé |
 | Bronze, poudres d'étain et de fluorite | infuseur 8178,68,8044 (3 cuivre → 4) ; broyeur 8210 : fournisseur 8210,69,8045 (dessus, face « entrée ») et 8211 | testé |
 | Lingot d'obsidienne raffinée | compresseur à l'osmium 8180,68,8044 | testé |
-| `computercraft:wired_modem` | **fabriqué par le joueur** (3 pour S6 ; **0 au ME** lu le 27/12). Aucune voie auto : la recette donne `chisel:futura_gray_screen` (bouton Polymorph non cliquable) | testé |
+| `computercraft:wired_modem` | **fabriqué par le joueur** (3 au ME, pour S6). Pas de voie auto : même recette que `futura_gray_screen` (Polymorph) | testé |
 
 ## Pièces (testé)
 
 - Cobalt automatique : tamis uranium + émetteur lingot < 64 + requester (`zones/netherrack.md`), ~1/min. Netherrack renouvelable : bassin de mana 1 → 2 (lu).
-- Ancre de câble : couteau à quartz + 1 cuivre → 4, à un établi (testé).
-
+- Ancre de câble : couteau à quartz + 1 cuivre → 4, à l'établi.
 - Ports `mm` : 4 cobalt + 2 redstone + port précédent + entonnoir + conduit (conductive pour small, enderium pour normal) ; port d'objets : coffre à la place du conduit.
 - Cobalt : netherrack au marteau → broyée ; tamis T3 : 96 broyées → 48 morceaux ; 4 = `common_ore_library:cobalt_ore` → manufacture 8176 ou four.
 - Carte de vitesse : 2 diamants + 3 fers + 1 redstone + 1 processeur de calcul → 2 cartes avancées ; + 1 fluix.
@@ -77,7 +76,6 @@
 ## Chaîne de la table avancée (`advanced_table`)
 
 **Chambre de pression** (`add_pressure_chamber.js:170`) : 8 `basic_component`, 4 `advanced_component`, 2 `basic_catalyst`, 1 `advanced_catalyst`, 2 `black_iron_slate`, 4 doubles tables compressées, 1 bloc d'ender ingot, 1 bloc de flux.
-
 
 ## Énergie
 

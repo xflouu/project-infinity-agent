@@ -8,7 +8,8 @@ Contrôlé en jeu le 27/12. 6 000 caractères au plus.
 - Fonte, Chimie, Blackstone, HDPE, sang, alliage, T6 : finis.
 - **Prochains lots** (joueur, 26/12 : de vraies usines, plus de quantités faites à la main), chacun avec une session d'étude d'abord :
   - Alliage thermonucléaire refait seul (`zones/chimie.md`), tenue `hazmat_*` avant tout nucléaire, tour des anciennes usines.
-- **Mineur T7** (`plans/mineur-t7.md`, décidé 27/12) : il remplace le T6 dès que possible ; antimatière oui (SPS à sa place sur la maquette). Herbe courte mise au ME par le joueur : 20 lues (27/12), 8 à prévoir pour M4.
+- **Pause demandée par le joueur le 27/12**, après la session du M4b. Reprise : fin du M4b (~25 patrons, commencer par `ae2:blank_pattern`, 8 vierges).
+- **Mineur T7** (`plans/mineur-t7.md`, décidé 27/12) : il remplace le T6 dès que possible ; antimatière oui (SPS à sa place sur la maquette). Herbe courte : 12 au ME, pour l'émeraldique.
   - **Black iron fini** (27/12) : 106 au ME + 2 `advanced_table`.
   - **Antimatière M1, M2 finis**. Mineur à uranium : `zones/arrivee.md`, arrêt à 16 000 lingots.
   - **Finis le 27/12** : latex et plastique, Water Condenser T1, T7 M1 à M3, antimatière S2, antimatière S1 (3 `wired_modem` au ME, lus). **En cours : T7 M4** : les 4 essences montent ; cobalt automatique (`zones/netherrack.md`, arrêt à 64 pas encore vu) ; **reste : pièces de l'Empowerer** (fin de M4b, `plans/mineur-t7.md`), M4c, S3 à S5.

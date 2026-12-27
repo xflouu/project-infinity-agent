@@ -2,7 +2,7 @@
 
 > **Contrôlé sur la carte : matrice et drives oui, le 26/12/2026** (216 cases, sol à z8108-8114, câble) ; drives relus le 27/12. Requesters : premières lignes vertes. CPU non relus.
 
-Allée z8102-8106. Sol y67, câbles y66. Canaux infinis sur le serveur (56 utilisés au dernier relevé). **Ne jamais lancer `ae2 channelmode`.**
+Allée z8102-8106. Sol y67, câbles y66. Canaux infinis sur le serveur. **Ne jamais lancer `ae2 channelmode`.**
 
 **De loin** (27/12) : au réacteur (z7873), une interface a été servie par le ME, chunks du cœur non forcés par un point à nous.
 
