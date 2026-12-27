@@ -15,8 +15,8 @@ Sol y67 en pierre lisse (8189 et 8190,67,7950 en briques : avenue). Rien d'autre
 - Le linker publie seul au ME les recettes du crafter : `caerium_miner`, `elite_table`… apparaissent « craftable ». Aucun patron à encoder.
 - `caerium_miner` sort d'une seule commande (27/12) ; `phantom_breaker` est patronné. Seules les membranes viennent du stock.
 - L'All Pattern Binder est au ME. Lier : accroupi + clic droit sur le linker, puis sur la machine (message « Bound machine »).
-- Chunk non forcé (décision 1) : le crafter n'avance que joueur à côté (chunk x8176-8191 z7936-7967).
-- Terminal sans fil : hors de portée ici ; revenir vers z7975.
+- **x8176-8191 z7936-7967 forcé** (27/12) : points de flux sous le sol 8186,66,7950 et 8186,66,7952 (8 000, Chunk Loading). Câble ME x8194 forcé aussi (27/12) : points 8195,66,7950, 8195,66,7960 et 8195,66,7970. Marche de loin non testée.
+- Terminal sans fil : marche ici aussi depuis la carte de dimension (joueur, 27/12 ; pas encore testé par l’agent).
 
 ## Agrandir
 

@@ -36,7 +36,12 @@ Avenue x8191-8199 de z7893 à z7975 ; pont x8200-8263 z7893-7895 ; arrivée x826
 
 **Avant tout travail dans ce quartier ou avec un gaz radioactif, porter les 4 pièces Mekanism** : `hazmat_mask`, `hazmat_gown`, `hazmat_pants`, `hazmat_boots`. Vérifier avec `pi_inventory` (armure). Pas complète : ne pas commencer.
 
-**Grand réacteur** (pas construit) : alimentation par le ME autorisée par paliers, conditions dans `plans/antimatiere.md`. Ce qui suit vaut pour le petit.
+**Grand réacteur** (pas construit). Prêt depuis le 27/12 (S2) :
+- Plancher briques y67 x8271-8281 z7872-7890, sauf 8271,67,7873 (montée du câble).
+- Câble ME sous le sol : y66 x8194 z7894-7951, z7894 jusqu'à x8267, x8267 jusqu'à z7882, z7882 jusqu'à x8271, puis nord jusqu'à z7873 ; montée 8271,67-69 ; rangée y69 z7873 x8272-8279. ME testé ici (interface servie, retirée).
+- Chunks x8192-8271 z7872-7951 **non forcés** (le test a marché joueur sur place).
+
+Grand réacteur : alimentation par le ME autorisée par paliers, conditions dans `plans/antimatiere.md`. Ce qui suit vaut pour le petit.
 
 ## Sécurité, avant toute nouvelle combustion (calculé, confirmé le 26/12 : pic ~166 °C)
 

@@ -24,5 +24,5 @@ Machines y68, façade sud. Épines de câble y66 z8013 et z8008. Allée z8018-80
 - Rangée z8004 : phantom + enderman à venir ; ghast et piglich iront au lot sud (pas construit).
 - Modèles ghast et enderman au ME. Enderman : seule source prévue de perles et d'end crystals, sans chambre aujourd'hui.
 - Modèle simulable à 6 données : 1 par mob tué avec le Deep Learner sur soi.
-- **À faire par le joueur** : forcer x8192-8207 z8016-8031, sinon le câble se coupe de loin.
+- **x8192-8207 z8016-8031 forcé** (27/12) : point de flux sous le sol 8206,66,8016 (8 000, Chunk Loading), relu à l'écran.
 - Reprise des 7 chambres testée le 26/12 (prédictions retirées du ME : la chambre reçoit des matrices). Arrêt et reprise du fabricateur : testés sur le wither.

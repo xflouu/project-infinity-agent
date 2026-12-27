@@ -1,17 +1,16 @@
-# Recherches déjà faites dans le pack
+# Recherches faites
 
-Voie, débit.
-**Testé** = en jeu. **Lu** = fichiers.
-
+**Testé** = en jeu ; **Lu** = fichiers.
 ## Objets
 
 | Objet | Voie retenue | État |
 |---|---|---|
 | Uranium | `zones/netherrack.md` : 2 tamis mécaniques ; 42 netherracks par bloc d'alliage | testé |
 | Redstone | tamis T2 : `exdeorum:dust` 75 % (aussi glowstone, poudre à canon), ~6,4/s | testé |
-| Slime | HNN slime ; à la main : 1 pain → 7 bio fuel, puis 1 boule d'argile + 10 bio → 1 slime à l'infuseur | testé |
-| Laine | HNN mouton | testé |
-| Argile | 2 `water_essence` + 2 `dirt_essence` → 24 boules (matrice), 2 pots élite (`zones/ferme.md`), ~35/min. Écartés : tonneau (eau), Cyclic (retiré), ifeu, Mekanism | testé |
+| Essences T7 | pots élite, `zones/ferme.md` ; lave à la pose : seau au curseur sur la lave du ME | testé |
+| Slime | HNN slime ; 1 pain → 7 bio fuel, puis 1 boule d'argile + 10 bio → 1 slime à l'infuseur | testé |
+| Laine, crânes | HNN mouton ; wither squelette | testé |
+| Argile | 2 `water_essence` + 2 `dirt_essence` → 24 boules (matrice), 2 pots élite (`zones/ferme.md`), ~35/min. | testé |
 | Glace compactée | seau d'eau en 8185,68,8208 → neige ; tonneau d'eau + boule de neige → glace (testé) ; marguerite 8186,68,8209 → compactée → **bleue** | testé / lu |
 | Cobalt | netherrack + lave au crusher → broyée → tamis T2 ; minerai broyé à la manufacture (2 poudres) | testé |
 | Netherite | blackstone → crusher (2 broyées) → tamis T2 : 56 broyées = 30 débris antiques | testé |
@@ -24,26 +23,28 @@ Voie, débit.
 | Teinture bleu clair | lapis seul à la grille = pépites : lapis à l'enrichissement → 2 bleu, puis bleu + blanc à la matrice → 2 | en service |
 | Sky stone | sky dust au four ordinaire, pas au haut fourneau | testé |
 | Sécurité compresseur | `security_upgrade` : 4 lapis, 4 obsidiennes, 1 `safety_tube_module` | testé |
+| Arrêt à la pression (PNC) | manomètre (signal 2×bar) → bus AE2 « sans signal » ; pelle en bois. `volume_upgrade` : volume ×2√n (`zones/chimie.md`) | testé |
 | Processeur d'énergie | bloc de redstone + poudres de fluix et de ciel dans l'eau, puis chargeur et presse | testé |
 | Enderium | Alloyer 8182,68,8044 : 1 poudre de diamant + 3 plomb + 2 perles d'ender → 2 `thermal:enderium_ingot`. | lu |
-| Membranes | HNN phantom, fabricateur simple 8/prédiction, ~31/min (`zones/mobs.md`). Écartés : Loot Fabrication Plant, antimatière | testé |
+| Membranes | HNN phantom, ~31/min (`zones/mobs.md`) | testé |
 | Tenue antiradiation | Mekanism `hazmat_*` : 24 `thermal:lead_ingot` + 3 teintures orange + 1 noire, patrons en matrice | testé |
-| Eau sans pompe | Water Condenser T1 625 mB/t, T2 62 500 (bloc central supremium) | lu |
-| Black iron, T7 | `plans/black-iron.md`, `plans/mineur-t7.md` | lu |
+| Eau sans pompe | Water Condenser T1 625 mB/t (`zones/gravier.md`), T2 62 500 | testé / lu |
+| Black iron, T7 | `zones/magie.md`, `plans/mineur-t7.md`. Retenu : table 3×3 → 48 ; écarté : Ender Crafter. T7 : 169 lingots. Diamant blanc : minerai du T6 au four ; pièces améthystine en matrice | testé / lu |
+| LP, ardoises | Virtual Sacrificer (dragon 180 LP) ; 1 `compressium:stone_1` → `compressed_slate`, 9 000 LP. **Pause d'autel par bus : progression perdue**. 32 LP/s (`zones/magie.md`) | testé |
+| HDPE, draconium | chaîne Mekanism (`zones/chimie.md`) ; poudre = tamis end stone broyée (10 %) → fonderie absolue 8205,68,8045 (filtre d'export, sans patron) | testé / lu |
 | Étain, plomb | au ME en `thermal:tin_ingot` et `thermal:lead_ingot`, pas en version Mekanism | lu au ME |
 | End stone | 2 grès + 1 perle + 1 `end_prediction` → 8 (HNN), ou tonneau : lave + glowstone → 1 | lu |
 | Invar, constantan | à la matrice, avec fire charge | testé |
 | Glace bleue | marguerite pure à côté d'une glace, ~1 min (`zones/blackstone.md`) | testé |
-| Pierre | générateur `cobblefordays` T5 : ~20/s (bus d'import à 4 vitesse). Aussi au crusher T2 (`mm:cobblestone_recipe22`) : 32 000 eau + 32 000 lave + 3,2 M FE → 1 024, la lave limite | mesuré / lu |
+| Pierre | `cobblefordays` T5 ~20/s ; ou crusher T2 (32 000 eau + lave → 1 024) | mesuré / lu |
 | Lingot de flux | 1 or + 5 redstones + 1 boule de feu | testé |
 | End crystals, perles | HNN enderman (modèle au ME, sans chambre) | testé |
 | Dragon breath, œufs | HNN dragon : 16 souffles ou 1 œuf par prédiction | testé |
-| Crânes de wither | HNN wither squelette : 3 par prédiction | testé |
 | Nether star | HNN wither : 1 par prédiction, 15 s par simulation, 17,75 % de réussite à 42 données. Modèle simulable à 6 données (6 withers tués) | testé |
 
 | Alliage thermonucléaire (`zones/chimie.md`) | usine montée et testée. A : bloc de netherite + lave + sodium surchauffé → molten ; B : radiance compressée ; usine d'infusion, 1 080 mB par bloc. Écarté : lingot | testé / lu |
-| Sodium surchauffé | fission : 5 mB → ≥ 51 838 mB, puis la chaleur restante chauffe sans combustible (~5 J/mB). Autre source : fusion `bfr` (polonium). Transport : entangloporteurs → interface ME (testé) | testé / lu |
-| Sodium | tour d'évaporation 4×4×4 (1 solaire avancé, coin haut) → saumure 8,8 mB/t de jour → séparateur, ~0,9 mB/t de sodium. Solaire avancé sans patron | testé |
+| Sodium surchauffé | fission : 5 mB → ≥ 51 838 mB. Autre source : fusion `bfr`. Transport : entangloporteurs → interface ME | testé / lu |
+| Sodium | tour d'évaporation 4×4×4 → séparateur, ~0,9 mB/t de jour (`zones/chimie.md`) | testé |
 
 | Radiance | usine en place (`zones/chimie.md`). Infusion : poudre = 10 mB, **enrichie = 80 mB** | testé |
 | Poudre de soufre (acide) | broyer `thermal:sulfur` → `thermal:sulfur_dust`, factory 8210,68,8045 | testé |
@@ -54,42 +55,40 @@ Voie, débit.
 
 | Lave dans un réservoir | poser le `basic_fluid_tank` en 8204,68,8108, seau : creuset 8205/8207,69,8108 → clic sur le réservoir (~12 000 mB/min), casser (garde le contenu), reposer accroupi ; éjection : configurateur accroupi | testé |
 
+| Alliage éclipse | goo T4 sur bloc de netherite (~4 min, 4 bruts) → four. En service (`zones/goo.md`) | testé |
 | Celestigem | goo T3 nourrie d'une perle d'ender, contre un bloc de diamant : minerai en ~4 min, pioche → 3-4 gemmes. Verrues : 1 `nether_prediction` + 1 champignon rouge → 4 | testé |
 | `crystal_nitro` | orbe 8210,69,8183 (clic droit, un objet à la fois) : 1 nether star + 2 blocs de redstone + 1 bloc de cristal ardent → 16, sortie dans l'entonnoir. Cristal : 4 `blaze_block` à l'orbe → 4 | testé |
+| Ferricore, celestigem | ferme de goo T4 (`zones/goo.md`) : ~2 min / 4 min par bloc, 3-4 par bloc ; clicker nord + bus `sculk` | testé |
 | Manasteel | jeter 1 fer dans le bassin 8181,68,8206 | testé |
+| Bronze, poudres d'étain et de fluorite | infuseur 8178,68,8044 (3 cuivre → 4) ; broyeur 8210 : fournisseur 8210,69,8045 (dessus, face « entrée ») et 8211 | testé |
+| Lingot d'obsidienne raffinée | compresseur à l'osmium 8180,68,8044 | testé |
+| `computercraft:wired_modem` | **fabriqué par le joueur** (3 pour S6 ; **0 au ME** lu le 27/12). Aucune voie auto : la recette donne `chisel:futura_gray_screen` (bouton Polymorph non cliquable) | testé |
 
 ## Pièces (testé)
 
+- Cobalt automatique : tamis uranium + émetteur lingot < 64 + requester (`zones/netherrack.md`), ~1/min. Netherrack renouvelable : bassin de mana 1 → 2 (lu).
+- Ancre de câble : couteau à quartz + 1 cuivre → 4, à un établi (testé).
+
 - Ports `mm` : 4 cobalt + 2 redstone + port précédent + entonnoir + conduit (conductive pour small, enderium pour normal) ; port d'objets : coffre à la place du conduit.
-- Cobalt : netherrack au marteau en diamant (~1,3 broyée) → tamis T2 (~0,3 morceau) → 4 morceaux = `common_ore_library:cobalt_ore` (patron au ME) → manufacture 8176 (2 poudres) → four.  **Au tamis T3** : 16 broyées par cycle, 151 broyées → 49 morceaux (~5 min, marteau en ultimine).
-- Netherrack broyée : crusher T2 (16 → 32). 96 au tamis T3 → 48 morceaux de cobalt ; `cobalt_ore` au four → lingot.
-- Cartes de vitesse : 2 diamants + 3 fers + 1 redstone + 1 processeur de calcul → 2 cartes avancées ; + 1 fluix → carte de vitesse (testé).
-- Enderium sans Alloyer : 3 poudres de plomb + 1 de diamant + 2 perles à l'établi → 2, au four.
-
-## Assembler Matrix : pièces (lu le 26/12)
-
-- « bifrost_perm » = tout verre (`forge:glass`). Verre de quartz = 5 poussières de certus + 4 verres → 4.
-- Boules lumineuses : 8 matter balls + teinture → 8, + glowstone. Matter ball : condenseur AE2 (256 objets = 1), nourri de pierre.
-- Teintures rouge/violet/bleu au reconstructeur (`lens_of_color`) : un tir mange toute la pile.
+- Cobalt : netherrack au marteau → broyée ; tamis T3 : 96 broyées → 48 morceaux ; 4 = `common_ore_library:cobalt_ore` → manufacture 8176 ou four.
+- Carte de vitesse : 2 diamants + 3 fers + 1 redstone + 1 processeur de calcul → 2 cartes avancées ; + 1 fluix.
+- Enderium sans Alloyer : 3 plomb + 1 diamant (poudres) + 2 perles à l'établi → 2, au four.
 
 ## Chaîne de la table avancée (`advanced_table`)
 
-Seulement en **chambre de pression** (`add_pressure_chamber.js:170`) : 8 `basic_component`, 4 `advanced_component`, 2 `basic_catalyst`, 1 `advanced_catalyst`, 2 `black_iron_slate`, 4 doubles tables compressées, 1 bloc d'ender ingot, 1 bloc de flux.
+**Chambre de pression** (`add_pressure_chamber.js:170`) : 8 `basic_component`, 4 `advanced_component`, 2 `basic_catalyst`, 1 `advanced_catalyst`, 2 `black_iron_slate`, 4 doubles tables compressées, 1 bloc d'ender ingot, 1 bloc de flux.
 
-- **Au ME** : les 4 doubles tables, les 2 blocs, 24 luminessence.
-- **Black iron**, 55 lingots nécessaires (calculé : 26 plaques à 2 lingots + 3 catalyseurs), donc 2 crafts et 2 nether stars. Retenu, table 3×3 (`kubejs_materials.js:410`) : 4 `compressed_slate` + 4 HDPE + 1 `wyvern_core` → 48. `wyvern_core` : 1 nether star, 4 `draconium_core`, 4 lingots de draconium.
 
-## Énergie (lu et calculé le 26/12)
+## Énergie
 
-- **Retenu : panneau Void azurine**, 130 584 FE/t : 48 cadres, 8 modificateurs d'efficacité (×2), 37 vitres ; ~244 azurine, ~1 600 redstone. Structures : `voidminers/patterns/solar` (jar).
+- Panneau Void azurine retenu : 130 584 FE/t, 48 cadres, 8 modificateurs ×2, 37 vitres (jar `voidminers/patterns/solar`).
 
 ## Mineur T6
 
-- Monté le 26/12 : 634 989 FE/t, 500 ticks, ×512. Contrôleur à la table avancée 8189,68,7950 (case 0 = résultat, grille 1-25). `azurine_miner` à la grille : verre ×5, `verdium_miner` au centre, 2 `azurine_block`, `block_alloy_atomic`.
 - Améthystine (lu) : Nether, mineur T6+, poids 4 sur ~113 = ~1 cycle sur 30.
-- Consommation d'un mineur (vérifiée sur le T5) : base × facteur de chaque modificateur, dans `config/void-miners.json5`. T6 : 5 500 × 1,75 par modificateur d'objets (×2 objets) × 0,75 par modificateur d'énergie.
+- Consommation d'un mineur : base × facteur de chaque modificateur, dans `config/void-miners.json5`. T6 : 5 500 × 1,75 par modificateur d'objets (×2 objets) × 0,75 par modificateur d'énergie.
 
-## Grandes tables, mineur T6, netherrack (26/12, lu ; `plans/mineur-t6.md`)
+## Grandes tables (`plans/mineur-t6.md`)
 
 - Table 5×5/7×7 : `packagedexcrafting` crafter (avancé 5×5 = 17 black iron + 1 table avancée ; elite 7×7) + `aeallpattern` linker/binder (bêta), repli `packaging_provider`. 
 - **Monté** (5×5). Il ne lit pas `avaritia:crafting_table_recipe` (blaze cube). 
@@ -99,4 +98,10 @@ Seulement en **chambre de pression** (`add_pressure_chamber.js:170`) : 8 `basic_
 - Machine Mekanism + fournisseur collé à la face avant : face « entrée/sortie » (2 clics depuis « entrée ») + éjection ; **autres sorties sur « rien »** (sinon fuite vers la voisine).
 - Fournisseur avancé : encoder le patron, puis `adv_pattern_encoder` en main, une face par entrée.
 - Encodeur AE2 : attendre ~8 ticks après la flèche, sinon le patron est écrasé.
-- HDPE monté (testé, ~280/h) : pain → bio fuel → substrat → granulé → plaque. Poudres fer/or/osmium : patrons au broyeur 8211 (l'export vers la fonderie les reprend hors commande).
+- Poudres fer/or/osmium : patrons au broyeur 8211 (l'export vers la fonderie les reprend hors commande).
+
+## Combustible fissile (27/12 ; `zones/chimie.md`)
+- `thermal:sulfur` → `sulfur_dust` : patron dans le fournisseur 8211,68,8045.
+- Centrifugeuse à 6 vitesse : bridée sans 4 cartes énergie.
+- Centrifugeuse : redstone par le bloc bas seulement ; pièce AE2 sur une face cachée par un câble : accroupi, viser un coin de la face du bloc.
+- Réservoir chimique : remplir au terminal (objet en main, clic gauche sur le gaz) ; vider (clic droit sur une ligne vide) ; l'émetteur compte en seaux (B).
