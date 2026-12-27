@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Maquette de la base</title>
+<meta name="claude:search" content="Maquette 3D à l'échelle d'une base Minecraft moddée : 13 quartiers à bout ouvert le long d'une avenue, faits de modules répétables, avec un étage technique pour les câbles. On tourne autour, on ouvre un quartier pour voir ses machines, on change d'étape ou on agrandit. Plan de base, floor plan, voxel base planner.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Rubik:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#7fb2ff,#10162b);--panel:light-dark(#fffdf6,#1d2238);--ink:light-dark(#1b1d24,#f2efe4);--soft:light-dark(#5b5e69,#a9acbd);--line:light-dark(#d9d5c6,#363c58);--hot:light-dark(#c62d20,#ff7a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--sky);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 340px;overflow:hidden}
+main{position:relative;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline-offset:-4px}
+h1{position:absolute;z-index:1;left:12px;top:12px;margin:0;padding:7px 14px 8px;background:var(--panel);border-radius:6px;font:600 34px/1.05 "Chakra Petch",Rubik,sans-serif;pointer-events:none}
+#tags{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#tags button,#tags span{position:absolute;left:0;top:0;white-space:nowrap;border-radius:4px;font:500 13px/1.3 Rubik,sans-serif}
+#tags button{pointer-events:auto;border:0;padding:5px 9px;background:var(--panel);color:var(--ink);border-bottom:4px solid var(--z);cursor:pointer}
+#tags span{background:#14161fdd;color:#fff;padding:3px 7px}
+#bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px}
+#bar fieldset{display:flex;border:0;margin:0;padding:0;border-radius:6px;overflow:hidden;background:var(--panel)}
+button{font:500 15px Rubik,sans-serif;color:inherit}
+#bar button{min-height:44px;padding:0 14px;border:0;background:var(--panel);border-radius:0;cursor:pointer}
+#bar button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+aside{background:var(--panel);overflow-y:auto;padding:18px 20px 24px}
+h2{font:600 26px/1.1 "Chakra Petch",Rubik,sans-serif;margin:0 0 8px}
+aside p{margin:0 0 14px}
+ul{list-style:none;margin:0;padding:0}
+#list button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer}
+#list i{width:16px;height:16px;flex:none;background:var(--z);border-radius:2px}
+#list small,#mach small{margin-left:auto;color:var(--soft);font-size:13px;text-align:right;flex:none}
+#mach li{display:flex;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding:9px 0}
+#mach b{font-weight:500;color:var(--soft);font-size:14px;display:block}
+#back{border:1px solid var(--line);background:none;border-radius:6px;min-height:44px;padding:0 14px;margin-bottom:14px;cursor:pointer}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.sum strong{display:block;font:600 28px/1.1 "Chakra Petch",Rubik,sans-serif}
+.sum span{font-size:14px;color:var(--soft)}
+.grow{border-left:4px solid var(--z);padding-left:12px}.grow b{display:block;font-weight:600}
+h3{font:600 18px/1.2 "Chakra Petch",Rubik,sans-serif;margin:22px 0 8px}
+#mods{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}#mods button{min-width:44px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer}#mods button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.dots li{padding:3px 0 3px 16px;position:relative}.dots li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--z)}
+#legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:14px}#legend li{display:flex;align-items:center;gap:7px}#legend i{width:13px;height:13px;border-radius:2px;border:1px solid var(--soft)}
+#mat li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:6px 0;font-size:15px}
+.note{font-size:14px;color:var(--soft)}
+@media(max-width:760px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.35fr) minmax(0,1fr)}h1{font-size:28px}#bar button{padding:0 11px;font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+  <canvas id="c" tabindex="0" aria-label="Maquette 3D de la base. Glisser pour tourner, molette pour zoomer, clic droit pour déplacer."></canvas>
+  <div id="tags"></div>
+  <h1>Maquette de la base</h1>
+  <div id="bar">
+    <fieldset id="steps" aria-label="Étape"><button data-s="1">Étape 1</button><button data-s="2">Étape 2</button><button data-s="3">Base finie</button><button data-s="4">Agrandie</button></fieldset>
+    <fieldset aria-label="Vue"><button id="v3">Vue 3D</button><button id="v2">De dessus</button></fieldset>
+    <fieldset aria-label="Affichage"><button id="walls">Murs entiers</button><button id="tech">Câbles</button></fieldset>
+  </div>
+</main>
+<aside aria-live="polite">
+  <div id="home">
+    <h2 id="stepName"></h2>
+    <p id="stepText"></p>
+    <div class="sum"><div><strong id="nRooms"></strong><span>modules de 16×39</span></div><div><strong id="nBlocks"></strong><span>blocs de sol, étage technique compris</span></div></div>
+    <ul id="list"></ul>
+    <p class="note" style="margin-top:16px">Ouvre un quartier pour voir ses câbles, son matériel et chacun de ses modules. Un cube = un bloc. Glisse pour tourner, molette pour zoomer, clic droit ou deux doigts pour déplacer. Un module se répète au bout de son quartier, sans rien déplacer. La base est dessinée au nord de ton île ; son vrai emplacement reste à choisir en jeu.</p>
+  </div>
+  <div id="room" hidden>
+    <button id="back">Toute la base</button>
+    <h2 id="rName"></h2><div id="mods" role="group" aria-label="Module"></div><p id="rText"></p><p class="grow"><b>Ce qui le fait grandir</b><span id="rGrow"></span></p><h3>Machines</h3><ul id="mach"></ul><h3>Câblage</h3><ul id="wire" class="dots"></ul><ul id="legend"></ul><h3>Matériel de câblage</h3><ul id="mat"></ul><h3>À essayer en jeu</h3><ul id="check" class="dots"></ul>
+    <p class="note" style="margin-top:14px">« Structure exacte » : bloc par bloc d’après les scripts du pack. Les autres machines sont des volumes à la bonne taille.</p>
+  </div>
+</aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="structures.js"></script>
+<script src="plan.js"></script>
+<script src="cables.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), T = THREE;
+const canvas = $('c'), gl = new T.WebGLRenderer({ canvas, antialias: true });
+gl.shadowMap.enabled = true; gl.shadowMap.autoUpdate = false; gl.shadowMap.type = T.PCFSoftShadowMap;
+const scene = new T.Scene(), cam = new T.PerspectiveCamera(38, 1, 1, 2000), ctl = new T.OrbitControls(cam, canvas);
+ctl.maxPolarAngle = 1.5; ctl.minDistance = 8; ctl.maxDistance = 900;
+scene.add(new T.HemisphereLight(0xffffff, 0x8a8f9c, .72));
+const sun = new T.DirectionalLight(0xfff2d8, .75); sun.position.set(-110, 260, 20); sun.target.position.set(20, 0, -120); scene.add(sun.target); sun.castShadow = true;
+Object.assign(sun.shadow.camera, { left: -230, right: 230, top: 230, bottom: -230, near: 10, far: 700 }); sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -.0008; scene.add(sun);
+
+// Texture d'un bloc : une dalle avec son joint, répétée une fois par bloc
+const tile = (() => { const k = document.createElement('canvas'); k.width = k.height = 32; const g = k.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 32, 32); g.fillStyle = '#dcdcdc'; g.fillRect(0, 0, 32, 1); g.fillRect(0, 0, 1, 32); g.fillStyle = '#c4c4c4'; g.fillRect(0, 31, 32, 1); g.fillRect(31, 0, 1, 32); const t = new T.CanvasTexture(k); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t; })();
+const mats = {}, mat = (c, o = 1, glow = 0) => mats[c + o + glow] ??= new T.MeshLambertMaterial({ color: c, map: tile, transparent: o < 1, opacity: o, depthWrite: o === 1, emissive: glow ? c : 0, emissiveIntensity: glow });
+function box(p, x, y, z, w, h, d, c, o = 1, glow = 0) {
+  const g = new T.BoxGeometry(w, h, d), uv = g.attributes.uv, s = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
+  for (let i = 0; i < 24; i++) { const f = s[i >> 2]; uv.setXY(i, uv.getX(i) * f[0], uv.getY(i) * f[1]); }
+  const m = new T.Mesh(g, mat(c, o, glow)); m.position.set(x + w / 2, y + h / 2, z + d / 2); m.castShadow = m.receiveShadow = o === 1; p.add(m); return m;
+}
+const cube = (() => { const g = new T.BoxGeometry(1, 1, 1); g.translate(.5, .5, .5); return g; })(), vmat = new T.MeshLambertMaterial({ map: tile }), xray = new T.MeshLambertMaterial({ map: tile, transparent: true, opacity: .42 }), gmat = new T.MeshLambertMaterial({ map: tile, transparent: true, opacity: .32, depthWrite: false });
+function voxels(p, list) {
+  for (const glass of [0, 1]) { const l = list.filter(v => !!v[4] == !!glass); if (!l.length) continue;
+    const im = new T.InstancedMesh(cube, glass ? gmat : vmat, l.length), M = new T.Matrix4(), C = new T.Color();
+    l.forEach((v, i) => { im.setMatrixAt(i, M.makeTranslation(v[0], v[1], v[2])); im.setColorAt(i, C.set(v[3]).multiplyScalar(.93 + ((v[0] * 7 + v[1] * 13 + v[2] * 5) % 5) * .03)); });
+    im.frustumCulled = false; im.castShadow = !glass; im.receiveShadow = true; p.add(im); }
+}
+const TINT = [[/quartz_glass/, '#d5efff', 1], [/blue_framed|wireframe/, '#2d62b8'], [/ice_ice/, '#9cc9ee'], [/controller/, '#e8402a'], [/^mm:item|^item/, '#e09a3c'], [/energy/, '#4cc76a'], [/fluid|tank/, '#3d8fe8'], [/gas|slurry|infuse/, '#b57fd8'], [/glowstone|end_rod|better_gold/, '#f6de74'], [/fan/, '#59616b'], [/sieve/, '#9a7443'], [/crushing|purifying|enriching|compressor|sim_chamber|fabricator|modeling/, '#7f8e98'], [/netherite|black/, '#34313a'], [/citrinetine/, '#f5a52a'], [/farmland/, '#6d4628'], [/wavy|mysterious/, '#4b5f86'], [/dark_steel|casing/, '#4b4f58'], [/end_steel/, '#d8d4a0'], [/supremium|redstone/, '#d6362c'], [/awakened/, '#f0781e'], [/draconium|chaotic/, '#7442b8'], [/starmetal|coil/, '#46a8b8'], [/pink/, '#ee8ac0'], [/dragonstone/, '#c23b57'], [/cobble/, '#77777a']];
+const tint = id => { for (const t of TINT) if (t[0].test(id)) return t; return [0, '#8d93a0']; };
+
+const PH = 1.62; // hauteur des yeux
+const rooms = new Map(), cables = new T.Group(), walls = [], floors = []; scene.add(cables);
+const outline = (p, X, Y, Z, W, H, D, c) => { const e = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(W, H, D)), new T.LineBasicMaterial({ color: c })); e.position.set(X + W / 2, Y + H / 2, Z + D / 2); p.add(e); };
+function machine(r, i0, lot, m, g) {
+  const [, x, z, w, d, h, o] = m, V = [], put = (i, y, j, c, gl) => { const [X, Z] = cell(r, i0, lot, x + i, z + j); V.push([X, y, Z, c, gl]); };
+  const [a, b] = [cell(r, i0, lot, x, z), cell(r, i0, lot, x + w - 1, z + d - 1)], X = Math.min(a[0], b[0]), Z = Math.min(a[1], b[1]), W = Math.abs(a[0] - b[0]) + 1, D = Math.abs(a[1] - b[1]) + 1;
+  if (o.s) { const S = STRUCT[o.s]; S.l.forEach((L, k) => L.forEach((row, j) => [...row].forEach((ch, i) => { if (ch === ' ') return; const id = S.k[ch] || 'controller'; if (/:air$/.test(id)) return; const t = tint(id); put(i, S.l.length - 1 - k, j, t[1], t[2]); }))); }
+  else if (o.champ) { for (let i = 0; i < w; i++) for (let j = 0; j < d; j += 3) for (let y = 0; y < h; y++) put(i, y, j, y === 1 ? (o.drives ? '#c3c8d0' : '#8257c9') : o.c); }
+  else if (o.pots) { for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) if (j % 3 !== 1) { put(i, 0, j, '#8c6a42'); put(i, 1, j, (i + j) % 3 ? '#5fae3b' : '#d8b544'); } }
+  else if (o.fusion) { for (const [i, j] of [[0, 2], [0, 6], [8, 2], [8, 6], [2, 0], [6, 0], [2, 8], [6, 8]]) { put(i, 0, j, '#3b3350'); put(i, 1, j, '#8a4fd0'); } for (let y = 0; y < 3; y++) put(4, y, 4, y === 2 ? '#f0781e' : '#3b3350'); }
+  else if (o.altar) { for (const [q, y] of [[8, 0], [5, 1], [3, 2]]) for (let i = -q; i <= q; i++) for (let j = -q; j <= q; j++) if (Math.max(Math.abs(i), Math.abs(j)) === q && Math.abs(Math.abs(i) - Math.abs(j)) > (q > 4 ? 0 : -1)) put(8 + i, 2 - y > 1 ? 0 : 0, 8 + j, y ? '#8e2430' : '#4a4048'); for (const i of [-5, 5]) for (const j of [-5, 5]) for (let y = 0; y < 6; y++) put(8 + i, y, 8 + j, y === 5 ? '#f6de74' : '#4a4048'); put(8, 0, 8, '#4a4048'); put(8, 1, 8, '#e02a3a'); }
+  else if (Math.min(w, d) >= 5) { // gros volumes : cadre sombre, vitres, intérieur coloré
+    for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) for (let y = 0; y < h; y++) { const e = (i % (w - 1) === 0) + (j % (d - 1) === 0) + (y % (h - 1) === 0); if (e >= 2) put(i, y, j, '#454b5c'); else if (e === 1) put(i, y, j, o.c, 1); else if (i % 2 && j % 2) put(i, y, j, o.c); } }
+  else for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) for (let y = 0; y < h; y++) { if (d > 1 && w > 3 && y && (i % 3 === 2)) continue; put(i, y, j, y === 0 ? o.c : y % 2 ? '#c3c8d0' : o.c); }
+  const solid = new T.Group(), ghost = new T.Group(); voxels(solid, V);
+  const gb = box(ghost, X + .06, .02, Z + .06, W - .12, h, D - .12, r.color, .16); outline(ghost, X + .06, .02, Z + .06, W - .12, h, D - .12, r.color);
+  g.add(solid, ghost); return { m, solid, ghost, top: new T.Vector3(X + W / 2, h + .8, Z + D / 2) };
+}
+ZONES.forEach((r, lane) => {
+  const cz = zc(r.row), Z = cz - (WIDE >> 1), items = [], mods = [], span = (a, n) => [Math.min(wx(r, a), wx(r, a + n - 1)), n];
+  r.mods.forEach((mod, i) => {
+    const g = new T.Group(), plan = new T.Group(), floor = new T.Group(), low = new T.Group(), high = new T.Group(), cab = new T.Group(), [X, W] = span(i * LEN, LEN); scene.add(g, plan); cables.add(cab);
+    const green = r.id === 'ferme' || r.id === 'mystical', lots = green ? '#a3a98c' : '#a6aab6', S = Z + WIDE - LOT;
+    box(floor, X, -1, Z, W, 1, LOT, lots); box(floor, X, -1, S, W, 1, LOT, lots); box(floor, X, -1, Z + LOT, W, 1, ALLEY, '#7c8192');
+    box(floor, r.side > 0 ? X : X + W - 1, -.97, Z, 1, 1, WIDE, r.color); // la bande de couleur marque le début de chaque module
+    box(floor, X, -5, cz - 2, W, .6, 5, '#4d5160');
+    for (const z of [Z, Z + WIDE - 1]) { const k = z === Z ? -1 : 1; box(low, X, 0, z + k, W, 1, 1, '#3c4152'); box(low, X, 1, z + k, W, .25, 1, r.color); box(high, X, 1, z + k, W, 7, 1, '#bfe4ff', .22); box(high, X, 8, z + k, W, 1, 1, '#3c4152');
+      box(low, r.side > 0 ? X : X + W - 1, 0, z + k, 1, 3, 1, '#2f3342'); box(low, r.side > 0 ? X : X + W - 1, 3, z + k, 1, .6, 1, '#ffe9a6', 1, .8); }
+    for (const q of [4, 11]) box(floor, X + q, -.96, cz, 1, 1, 1, '#ffe9a6', 1, .7);
+    g.add(floor, low, high); floors.push(floor); walls.push(high);
+    box(plan, X, -1, Z, W, .4, WIDE, r.color, .2); outline(plan, X, -1, Z, W, .4, WIDE, r.color);
+    
+    for (const lot of ['n', 's']) for (const m of mod[lot]) items.push({ ...machine(r, i, lot, m, g), i, st: stOf(mod, m), x: X });
+    mods.push({ mod, g, plan, cab, i, byStep: {} });
+  });
+  // Ligne AE2 du quartier : du contrôleur, sous l'avenue, jusqu'au début de l'allée
+  const l = -3.6 + lane * .6, z0 = zc(1), start = wx(r, 0), cab = new T.Group(), pont = new T.Group(); cables.add(cab); scene.add(pont);
+  box(cab, l, -3, Math.min(z0, cz), .4, .5, Math.abs(z0 - cz) + .5, r.color, 1, .45); box(cab, Math.min(l, start), -3, cz + .2, Math.abs(start - l) + .5, .6, .6, r.color, 1, .45);
+  if (r.off) { const [X, W] = span(-r.off, r.off); box(pont, X, -1, cz - 1, W, 1, 3, '#7c8192'); floors.push(pont); }
+  rooms.set(r.id, { r, mods, items, cab, pont, mid: n => new T.Vector3(wx(r, n * LEN / 2), 0, cz) });
+});
+// Dessin du câblage d'un module à une étape donnée
+const glow = (() => { const c = {}; return k => c[k] ??= new T.MeshLambertMaterial({ color: k, emissive: k, emissiveIntensity: .45 }); })();
+function wiring(r, q, st) {
+  if (q.byStep[st]) return q.byStep[st]; const c = cabler(r, q.i, st), g = new T.Group(), M = new T.Matrix4(), at = (a, d) => [wx(r, q.i * LEN + a) + .5, zc(r.row) - (WIDE >> 1) + d + .5];
+  const inst = (l, color) => { if (!l.length) return; const m = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), glow(color), l.length); l.forEach(([x, y, z, w, h, d], n) => m.setMatrixAt(n, M.makeScale(w, h, d).setPosition(x, y, z))); m.frustumCulled = false; g.add(m); };
+  const net = new Set(c.under.map(String)), run = [], trunk = [], rise = [];
+  for (const [a, d] of c.under) { const [x, z] = at(a, d); if (d === WIDE >> 1) { trunk.push([x, -1.6, z, 1, .6, .6]); if (net.has(a + ',' + (d + 1))) run.push([x, -1.6, z + .5, .34, .34, 1]); continue; }
+    run.push([x, -1.6, z, .34, .34, .34]); if (net.has((a + 1) + ',' + d)) run.push([x + .5 * r.side, -1.6, z, 1, .34, .34]); if (net.has(a + ',' + (d + 1))) run.push([x, -1.6, z + .5, .34, .34, 1]); if (net.has(a + ',' + (d - 1)) && d - 1 === WIDE >> 1) run.push([x, -1.6, z - .5, .34, .34, 1]); }
+  for (const [a, y, d] of c.up) { const [x, z] = at(a, d); rise.push([x, y + .4, z, .34, 1.1, .34]); }
+  inst(trunk, r.color); inst(run, r.color); inst(rise, r.color);
+  for (const k in KINDS) inst(c.ports.filter(p => p.k === k && k !== 'me').map(p => { const [x, z] = at(p.a, p.d); return [x + p.dir[0] * .32 * r.side, p.y + .5 + p.dir[1] * .32, z + p.dir[2] * .32, .7, .7, .7]; }), KINDS[k][1]);
+  q.cab.add(g); return q.byStep[st] = { g, c };
+}
+const avenue = [1, 2, 3, 4].map(st => { const g = new T.Group(), z = NORTH(st); scene.add(g); floors.push(g); box(g, -HALF, -1, z, 2 * HALF + 1, 1, SOUTH - z + 1, '#7c8192'); box(g, -HALF, -5, z, 2 * HALF + 1, .6, SOUTH - z + 1, '#4d5160'); for (let q = SOUTH - 3; q > z; q -= 6) box(g, 0, -.96, q, 1, 1, 1, '#ffe9a6', 1, .7); box(g, -2, -.95, zc(1) - 2, 5, 1, 5, '#9fdcff', 1, .35); return g; });
+{ const z = zc(1); box(cables, -2, -4.2, z - 2, 5, 3, 5, '#2a2438'); box(cables, -1.5, -3.7, z - 1.5, 4, 2.6, 4, '#b98cff', 1, .5); }
+const libres = new T.Group(); scene.add(libres);
+for (const f of LIBRES) { const X = f.side > 0 ? HALF + 1 : -HALF - 1 - 47, Z = zc(f.row) - (WIDE >> 1); box(libres, X, -1, Z, 48, .3, WIDE, '#ffffff', .22); outline(libres, X, -1, Z, 48, .3, WIDE, '#ffffff'); }
+{ const { at: [x, z], w, d } = ISLAND, g = new T.Group(); scene.add(g); box(g, x, -1.6, z, w, 1, d, '#6fae48'); box(g, x + 2, -2.6, z + 2, w - 4, 1, d - 4, '#7b5636'); box(g, x + 19, -.6, z, 16, 1, 11, '#8b8f99');
+  for (const [i, j, h] of [[7, 21, 8], [22, 26, 7], [29, 17, 5]]) { box(g, x + i, -.6, z + j, 1, h, 1, '#6d4a2b'); box(g, x + i - 2, h - 2, z + j - 2, 5, 3, 5, '#4e8f35'); } }
+
+// Étiquettes
+const tags = $('tags'), island = document.createElement('span'); island.textContent = 'Ton île aujourd’hui'; tags.append(island);
+const labels = [{ el: island, at: new T.Vector3(0, 2, 48), show: () => !sel }];
+for (const o of rooms.values()) { const b = document.createElement('button'); b.textContent = o.r.name; b.style.setProperty('--z', o.r.color); b.onclick = () => open(o.r.id); tags.append(b); labels.push({ el: b, get at() { return o.mid(Math.max(built(o.r, step), 1)).setY(7); }, show: () => !sel && (built(o.r, step) || step < 3) });
+  const seen = new Set(); for (const it of o.items) { const k = it.m[0] + it.i; if (seen.has(k)) continue; const once = !seen.has(it.m[0]); seen.add(k).add(it.m[0]); const s = document.createElement('span'); s.textContent = it.m[0]; tags.append(s); labels.push({ el: s, at: it.top, show: () => sel === o.r.id && it.i < built(o.r, step) && (modSel === null ? once : modSel === it.i) }); } }
+for (const f of LIBRES) { const s = document.createElement('span'); s.textContent = f.name; tags.append(s); labels.push({ el: s, at: new T.Vector3(f.side * 29, 1, zc(f.row)), show: () => !sel && step === 4 }); }
+let step = 1, sel = null, modSel = null, tech = false, full = false, flat = false, anim = 0, late = 0;
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+function place() {
+  const W = canvas.clientWidth, H = canvas.clientHeight, used = [], v = new T.Vector3();
+  for (const l of labels) { v.copy(l.at).project(cam); const e = l.el; e.style.visibility = 'hidden'; if (!l.show() || v.z > 1) continue;
+    const w = l.w ||= e.offsetWidth, h = l.h ||= e.offsetHeight, x = (v.x + 1) / 2 * W - w / 2; let y = (1 - v.y) / 2 * H - h / 2, k = 0;
+    const hit = () => used.find(u => x < u[0] + u[2] + 3 && x + w + 3 > u[0] && y < u[1] + u[3] + 3 && y + h + 3 > u[1]); let u; while ((u = hit()) && k++ < 6) y = u[1] - h - 4;
+    if (hit() || x < -w / 2 || x > W - w / 2 || y < 44 || y > H - 40) continue; used.push([x, y, w, h]); e.style.transform = `translate(${x | 0}px,${y | 0}px)`; e.style.visibility = 'visible'; }
+}
+function draw() { gl.render(scene, cam); place(); }
+function fly(target, pos) {
+  cancelAnimationFrame(anim); clearTimeout(late); late = setTimeout(() => { cancelAnimationFrame(anim); ctl.target.copy(target); cam.position.copy(pos); ctl.update(); draw(); }, 1000); // arrivée garantie si l'animation est suspendue
+  const a = ctl.target.clone(), b = cam.position.clone(), t0 = performance.now();
+  const go = t => { const k = still ? 1 : Math.min(1, (t - t0) / 650), e = k * k * (3 - 2 * k); ctl.target.lerpVectors(a, target, e); cam.position.lerpVectors(b, pos, e); ctl.update(); draw(); if (k < 1) anim = requestAnimationFrame(go); }; go(still ? t0 + 999 : t0);
+}
+function frame() {
+  const o = sel && rooms.get(sel), asp = cam.aspect, one = o && modSel !== null, n = one ? 1 : o ? built(o.r, step) : 0, t = one ? o.mid(modSel * 2 + 1) : o ? o.mid(n) : new T.Vector3(...[[0, 0, -22], [0, 0, -52], [42, 0, -112], [42, 0, -130]][step - 1]), far = (one ? 48 : o ? 42 + n * 13 : [210, 300, 500, 540][step - 1]) * Math.max(1, 1.35 / asp);
+  if (flat) return fly(t, t.clone().add(new T.Vector3(0, far * 1.1, .1)));
+  fly(t, t.clone().add(new T.Vector3(o ? -.25 * o.r.side : .5, o ? 1 : 1.05, 1).normalize().multiplyScalar(far)));
+}
+const TEXT = [['Étape 1 : ce qui tourne déjà', 'On déménage les usines actuelles : un module par quartier, six quartiers. Les volumes transparents sont des places réservées.'],
+  ['Étape 2 : les prochains mods', 'L’avenue s’allonge vers le nord, et les premiers quartiers prennent leurs modules suivants.'],
+  ['La base finie', 'Les 13 quartiers, dimensionnés d’après les débits du dernier palier. Le nucléaire est à l’écart, au bout d’un pont.'],
+  ['Et si ça ne suffit pas', `Chaque quartier reçoit ${PLUS} modules de plus à son bout, et l’avenue continue pour de nouvelles zones. Rien n’a été déplacé.`]];
+const BLOCKS = s => Math.round((ZONES.reduce((a, r) => { const n = built(r, s); return a + n * LEN * (WIDE + ALLEY) + (n ? r.off * 3 : 0); }, 0) + 2 * (2 * HALF + 1) * (SOUTH - NORTH(s) + 1)) / 100) * 100;
+function li(text, sub, right) { const e = document.createElement('li'), d = document.createElement('div'), s = document.createElement('small'); d.textContent = text; if (sub) { const b = document.createElement('b'); b.textContent = sub; d.append(b); } s.textContent = right; e.append(d, s); return e; }
+function refresh() {
+  for (const o of rooms.values()) { const n = built(o.r, step), solo = !sel || sel === o.r.id; o.mods.forEach((q, i) => { const vu = i < n && (!sel || !solo || modSel === null || modSel === i); q.g.visible = i < n; q.cab.visible = vu && (!sel || solo); if (tech && q.cab.visible) { const w = wiring(o.r, q, step); for (const k in q.byStep) q.byStep[k].g.visible = q.byStep[k] === w; } q.plan.visible = i >= n && solo && q.mod.step < 4; }); o.cab.visible = o.pont.visible = n > 0;
+    for (const it of o.items) { const own = solo && (!sel || modSel === null || modSel === it.i); it.solid.visible = own && it.st <= step; it.ghost.visible = own && it.st > step; it.solid.traverse(m => { if (m.isMesh) { m.userData.b ??= m.material; m.material = tech && sel ? xray : m.userData.b; } }); } }
+  avenue.forEach((g, i) => g.visible = i === step - 1); libres.visible = step === 4;
+  for (const w of walls) w.visible = full && !tech && !sel; cables.visible = tech;
+  for (const f of floors) f.traverse(m => { if (!m.isMesh) return; m.userData.base ??= m.material; const b = m.userData.base; m.material = tech && b.opacity === 1 ? (m.position.y < -4 ? b : mat('#' + b.color.getHexString(), .16)) : b; m.castShadow = !tech; });
+  $('home').hidden = !!sel; $('room').hidden = !sel;
+  [$('stepName').textContent, $('stepText').textContent] = TEXT[step - 1]; $('nRooms').textContent = ZONES.reduce((a, r) => a + built(r, step), 0); $('nBlocks').textContent = BLOCKS(step).toLocaleString('fr-FR');
+  ZONES.forEach((r, i) => { const n = built(r, step); $('list').children[i].querySelector('small').textContent = n ? n + (n > 1 ? ' modules' : ' module') : 'plus tard'; });
+  if (sel) { const { r, items } = rooms.get(sel), sum = new Map(); for (const it of items) { if (modSel !== null && it.i !== modSel) continue; if (it.st === 4 && step < 4) continue; const e = sum.get(it.m[0]) || { m: it.m, on: 0, all: 0, now: 0 }, q = it.m[6].q || 1; e.all += q; if (it.m[6].now) e.now++; if (it.st <= step) e.on += q; sum.set(it.m[0], e); }
+    $('room').style.setProperty('--z', r.color); $('rName').textContent = r.name; $('rText').textContent = r.text; $('rGrow').textContent = r.grow;
+    $('mach').replaceChildren(...[...sum].map(([name, { m: [, , , w, d, h, o], on, all, now }]) => li(name, (on === all ? `${all} au plan` : `${on} à cette étape, ${all} à la fin`) + (now ? all === 1 ? ', existe déjà' : `, ${now} existe déjà` : ''), (o.q ? '1 bloc chacune' : `${w}×${d}, ${h} de haut`) + (o.s ? '\nstructure exacte' : o.e ? '\nestimation' : '')))); $('mach').querySelectorAll('small').forEach(s => s.style.whiteSpace = 'pre-line');
+    const n = built(r, step), btn = (t, v) => { const b = document.createElement('button'); b.textContent = t; b.setAttribute('aria-pressed', modSel === v); b.onclick = () => { modSel = v; tech = true; full = false; refresh(); frame(); }; return b; };
+    $('mods').replaceChildren(btn('Tout', null), ...Array.from({ length: n }, (_, i) => btn(r.mods[i].name || 'Module ' + (i + 1), i)));
+    const line = t => { const e = document.createElement('li'); e.textContent = t; return e; }; $('wire').replaceChildren(...WIRES[r.id][0].map(line)); $('check').replaceChildren(...WIRES[r.id][1].map(line));
+    const mat = new Map(), kinds = new Set(); r.mods.slice(0, n).forEach((_, i) => { if (modSel !== null && modSel !== i) return; const c = cabler(r, i, step); c.ports.forEach(p => p.k !== 'me' && kinds.add(p.k)); for (const [k, v] of c.mat) mat.set(k, (mat.get(k) || 0) + v); });
+    $('legend').replaceChildren(...[...kinds].map(k => { const e = line(''), i = document.createElement('i'); i.style.background = KINDS[k][1]; e.append(i, KINDS[k][0]); return e; }));
+    $('mat').replaceChildren(...[...mat].filter(e => e[1]).sort((a, b) => b[1] - a[1]).map(([k, v]) => { const e = line(k), s = document.createElement('span'); s.textContent = v.toLocaleString('fr-FR'); e.append(s); return e; })); }
+  document.querySelectorAll('#steps button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s == step)); for (const [i, v] of [['walls', full], ['tech', tech], ['v2', flat], ['v3', !flat]]) $(i).setAttribute('aria-pressed', v);
+  gl.shadowMap.needsUpdate = true; draw();
+}
+function open(id) { sel = id; modSel = null; tech = !!id; if (id) full = false; if (id) step = Math.max(step, rooms.get(id).r.mods[0].step); refresh(); frame(); document.querySelector('aside').scrollTop = 0; }
+$('list').replaceChildren(...ZONES.map(r => { const e = document.createElement('li'), b = document.createElement('button'), i = document.createElement('i'), s = document.createElement('small'); b.style.setProperty('--z', r.color); b.append(i, r.name, s); b.onclick = () => open(r.id); e.append(b); return e; }));
+document.querySelectorAll('#steps button').forEach(b => b.onclick = () => { step = +b.dataset.s; if (sel && !built(rooms.get(sel).r, step)) sel = null; if (sel && modSel >= built(rooms.get(sel).r, step)) modSel = null; refresh(); frame(); });
+$('back').onclick = () => open(null); $('walls').onclick = () => { full = !full; if (full) tech = false; refresh(); }; $('tech').onclick = () => { tech = !tech; if (tech) full = false; refresh(); };
+$('v2').onclick = () => { flat = true; refresh(); frame(); }; $('v3').onclick = () => { flat = false; refresh(); frame(); };
+canvas.addEventListener('keydown', e => { if (e.key === 'Escape') open(null); });
+ctl.addEventListener('start', () => { cancelAnimationFrame(anim); clearTimeout(late); }); ctl.addEventListener('change', draw);
+function sky() { scene.background = new T.Color(getComputedStyle(document.body).backgroundColor); draw(); }
+new MutationObserver(sky).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); matchMedia('(prefers-color-scheme:dark)').addEventListener('change', sky);
+let first = true; const ro = new ResizeObserver(() => { const w = canvas.parentElement.clientWidth, h = canvas.parentElement.clientHeight; gl.setPixelRatio(Math.min(devicePixelRatio, 2)); gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (first) { first = false; step = 3; refresh(); sky(); cam.position.set(140, 300, 200); frame(); } else draw(); }); ro.observe(canvas.parentElement);
+document.fonts?.ready.then(() => { for (const l of labels) l.w = l.h = 0; draw(); });
+}
+</script>
+</body>
+</html>
