@@ -43,6 +43,10 @@ Un point de flux par chunk, réseau xFlouu, « Chunk Loading » activé puis **r
 | **01/01** | x8192-8207 z7888-7903 | câble du réacteur | 8195,66,7893 |
 | **01/01** | x8192-8207 z7904-7919 | câble du réacteur | 8195,66,7910 |
 | **01/01** | x8192-8207 z7920-7935 | câble du réacteur | 8195,66,7925 |
+| **01/01** | x8272-8287 z7872-7887 | grand réacteur, pastilles (prise de la turbine, priorité 100) | 8279,70,7886 |
+| **01/01** | x8272-8287 z7888-7903 | turbine | 8276,66,7889 |
+| **01/01** | x8256-8271 z7904-7919 | SPS | 8271,66,7909 (limite 8 000) |
+| **01/01** | x8272-8287 z7904-7919 | coude du tube polonium du SPS (x8272) | 8272,66,7906 (limite 8 000) |
 
 Déjà actifs (fiches) : pression/HDPE/sodium 8181,68,8077 ; Mobs ; Crafts x8176-8191 ; tamis à uranium 8233,68,8087 ; mineur à uranium 8244,73,8150 ; blackstone 8226,67,8115 ; autel (joueur).
 

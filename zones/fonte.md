@@ -37,4 +37,6 @@ Bore et magnésium : 2 morceaux chacun dans le coffre 8201, sans consommateur ; 
 
 Dalle libre z8064-8070 : casser l'end stone au marteau.
 
-**31/12** : patrons `coal` → `mekanism:dust_coal` (fournisseur 8210,69,8045) et `cactus` → `green_dye` (four, fournisseur 8208,68,8045).
+**01/01** : four 8208 + `conduit_binder_composite` → 2 `conduit_binder` (composite en matrice) ; broyeur 8210,69 + diamant → `thermal:diamond_dust`.
+
+**31/12** : patrons `coal` → `mekanism:dust_coal` et `white_wool` → 4 `string` (testé 01/01) (fournisseur 8210,69,8045) et `cactus` → `green_dye` (four, fournisseur 8208,68,8045).

@@ -19,12 +19,12 @@
 ## Plastique et cadre simple
 
 - `dryrubber` → `plastic` : four 8207,68,8045, fournisseur étendu 8208 (`zones/fonte.md`). 16 en 28 s. Requester 3 : 64 par 16.
-- `dissolution_chamber` 8168,68,8046 (flux 8169), fournisseur **bloquant** 8168,68,8047, bus d'import 8168,67,8046 (filtre `machine_frame_simple`).
-- `machine_frame_simple` : commande réussie en 49 s (250 mB de latex).
-- **Piège** : tout latex resté dans la chambre bloque le fournisseur. Vider : retirer un instant le filtre du bus d'import.
+- `dissolution_chamber` 8168,68,8046 (flux 8169), fournisseur **non bloquant** 8168,68,8047 (01/01), bus d'import 8168,67,8046 (filtre `machine_frame_simple`).
+- `machine_frame_simple` : 4 commandés avec un reste de latex dans la chambre, arrivés sans geste en 71 s (01/01, 250 mB chacun).
+- Un reste de latex est sans effet en non bloquant (les 8 cases à 1 objet refusent un 2e jeu). Ne pas repasser en bloquant : le reste bloquerait le fournisseur.
 - Le latex du ME est bu par l'unité tant que `dryrubber` < 128 : un cadre commandé alors peut manquer de latex.
 
 ## Reste
 
-- Agrandir : groupes sur z8055, machines sur z8046 en x8171.
+- Agrandir : groupes sur z8055, machines sur z8046 en x8171 (chambre : même réglage non bloquant).
 - Lumière : glowstone pas posée (~27).
