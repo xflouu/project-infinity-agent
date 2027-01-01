@@ -23,7 +23,7 @@ Coffre à compactage 8201,68,8045, export 8201,68,8046, import inversé 8200,68,
 | Machine | Position | Usage |
 |---|---|---|
 | Four en netherite (`ironfurnaces`) | 8207,68,8045 | acier, verre, pierre, pierre lisse, et cuisson à la main ; sortie au ME. Les anciennes notes disent « à cristal » |
-| Son fournisseur | 8208,68,8045 | patrons du four (**plein, 9/9**, dernier : quartz noir, 27/12) ; un seul four pour tout |
+| Son fournisseur | 8208,68,8045 | patrons du four (36 cases, 18 prises le 31/12 ; derniers : brique, terre cuite) ; un seul four pour tout |
 | Factory de broyage **ultime** | 8210,68,8045, fournisseur 8211,68,8045 (**9/9**, dernier : poudre de fluorite) ; 2e fournisseur dessus 8210,69,8045 (étain → poudre, montée 8210,y67-69,z8046 ; face haute en « entrée ») | patrons : pain → 7 bio fuel, lingots fer/or/osmium → poudres, pierre → gravier, fluix, débris. Éjection active |
 
 La blackstone vient des extrudeurs (`zones/blackstone.md`) ; les infuseurs ont été démontés le 26/12.
@@ -36,3 +36,5 @@ La blackstone vient des extrudeurs (`zones/blackstone.md`) ; les infuseurs ont �
 Bore et magnésium : 2 morceaux chacun dans le coffre 8201, sans consommateur ; lithium et thorium : 0.
 
 Dalle libre z8064-8070 : casser l'end stone au marteau.
+
+**31/12** : patrons `coal` → `mekanism:dust_coal` (fournisseur 8210,69,8045) et `cactus` → `green_dye` (four, fournisseur 8208,68,8045).

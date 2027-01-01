@@ -460,6 +460,8 @@ Ordre : fond y68, puis couche par couche (coque, assemblages), toit en dernier. 
 
 ### M6 et M7 : allumage, puis SPS
 
+**Décision du joueur (01/01) : « aucun essaie balance comme ça on verra si ça pete ».** Allumer sans les deux essais non prouvés (partir/revenir, reconnexion) ; le risque de fonte est accepté. Le programme d'arrêt et les paliers restent.
+
 1. **Tenue complète portée, vérifiée avec `pi_inventory`** à chaque session.
 2. Poser le bus d'export de combustible sur le câble 8279,69,7879, face ouest (Applied Mekanistics, carte redstone « actif **avec** signal » : il suit la brique B ; relire le réglage à l'écran et voir qu'il ne sort rien ligne à 0). Son débit doit dépasser 1 040 mB/s : à mesurer.
 3. Paliers 0,1 / 1 / 4 / 8 / 24 mB/t, chacun stable 10 minutes (température attendue : voir tableau ; eau > 90 % une fois stabilisée). Puis montée vers ~32 (limite électrique avant le SPS) : pastilles, coques.
@@ -613,4 +615,14 @@ Armer au bouton, vérifier « actif » à l'écran du réacteur, puis provoquer.
 - **S1 : pas fini** (27/12) : listes M4 et M5 au ME sauf **3 `computercraft:wired_modem`** (Polymorph : `futura_gray_screen`). Une pièce recommandée par famille arrive sans geste.
 - Acier mesuré : ~240/min au four 8207 (suffisant). Posé : infuseur 8178, compresseur 8180, 2e fournisseur du broyeur 8210 (`controleur` : 26/26).
 - **S2 fini** (27/12) : 9 points de chunk (`plans/chunks.md`), plancher, câble, interface de test servie (47 briques) puis retirée. Écart : câble par x8267 puis z7882 (sous la plate-forme), pas par x8271 depuis z7894 (pas de sol). Aucun point ajouté sur le trajet du câble.
+- **S3 pas fini** (31/12) : SNA et poste nord montés, faces et fréquences réglées, fournisseurs bloquants (`zones/nucleaire.md`, `zones/dimensions.md`). Manquent les 2 patrons et les lignes requester : pastille inexistante, JEI non pilotable ; à faire à la 1re pastille (M6). Radiation non prouvée en jeu (config locale `false`, serveur non lisible ; hazmat portée).
 - Décision joueur : un vrai clic sur le bouton Polymorph, ou S6 sans modems filaires (modems sans fil : à étudier, sécurité).
+- **S4 (M5a) fini** (31/12) : réacteur formé, 52 assemblages (max 52 mB/t lu), coque 207 + 8 ports + 3 adaptateurs relue case par case par script (pas par `controleur` : chunk déchargé à la base). À sec. Détail `zones/nucleaire.md`. Suite : S5.
+- **S5 (M5b) fini** (31/12) : turbine formée (18 pales, 5 bobines, 85 évents, 24 disperseurs, 20 condenseurs lus), 26 tuyaux d'eau, prise de flux (priorité 100). 735 cases sans écart. À sec : passage d'eau, vapeur et énergie non testés. Suite : S6.
+- **S6** (31/12) : ordinateur, fils, `startup.lua` posés ; cuve pleine. Essai « température » raté d'abord, **corrigé par un répéteur** (8280,70,7878) puis réussi ; levier, extinction, Ctrl+T, `reboot` et armement normal refaits. Patron du répéteur ajouté à la matrice. Deux points restent non prouvés (ci-dessous).
+- Réussis : eau (lecture réelle, cuve vide), lectures (affichage = écran), armement, les 7 seuils `essai`, levier, modem turbine, ordinateur cassé, extinction en marche, Ctrl+T, `reboot`, armement normal 1 min.
+- Non faits : eau en marche au réel (le port ne rend pas l'eau, remplacé par `essai eau`). **Partir et revenir : non concluant**, le chunk n'est pas déchargé (retour base et mining dimension ~1 min : réacteur resté actif, programme vivant) ; reconnexion non essayée.
+- Écarts : câble du combustible par y66 puis z7883 (le plan y68 bute sur la brique de la chambre Po) ; ordinateur nommé pour garder son programme.
+- **M6 pas fini** (01/01) : bus de combustible posé et réglé (filtre fuel, « actif avec signal », 4 vitesse), ne sort rien ligne à 0. Paliers 0,1 / 1 / 4 mB/t actifs : 100,9 / 109,2 / 136,7 °C, dégâts 0 %, eau pleine ; 0,1 et 1 relus après 10 min, **4 non relu après 10 min**. Restent 8, 24, ~32, pastilles, patrons, requester. Arrêt : 2 morts (creeper sur le pont, puis Mutant Zombie au réacteur).
+- Bus : écran ouvert par `press use` sans relâcher (le relâchement le referme), brique B retirée puis remise.
+- **M6 arrêté** (01/01, 2e session) : palier 8 tenu 10 min (173 °C) ; 24 non tenu (électricité). **Radiation active** : le plan M4 est faux (QE `dechets`/`po` et réservoir basique refusent ces gaz). Pu : 10 pastilles, patron et ligne faits, chambre bloquée par le combustible usé (tonneau radioactif à la place du réservoir 8278, puis vider l'eau avec 2 poudres). Po : attend la décision sur la place du SNA.

@@ -1,49 +1,53 @@
-# Module Nucléaire (x8264-8270 z7876-7894)
+# Module Nucléaire (x8264-8281 z7872-7894)
 
-> **Contrôlé sur la carte : oui, le 26/12/2026** (construction, puis relu par la chef : 36 blocs conformes). **Chunk non chargé depuis la base** : lire depuis le bout de l'avenue, 8195,68,7980.
+> **Contrôlé sur la carte : oui** (réacteur, poste des pastilles et plancher le 01/01). Chunks du petit réacteur et du câble forcés ; **pas ceux du grand réacteur**.
+>
+> **RADIATION ACTIVE sur le serveur** (prouvé le 01/01) : les QE et le réservoir basique refusent déchets nucléaires et combustible usé. Casser un bloc qui en contient contamine. Hazmat obligatoire.
 
-## Accès (y67, au-dessus du vide, élargi le 26/12, relu case par case)
+**Avant tout travail ici** : les 4 `mekanism:hazmat_*` (`pi_inventory`).
 
-Avenue x8191-8199 de z7893 à z7975 ; pont x8200-8263 z7893-7895 ; arrivée x8264-8268 z7893-7895 ; accès x8266-8268 z7883-7892 ; plate-forme 7×7 x8264-8270 z7876-7882. Briques de pierre ; les anciennes lampes de glowstone restent sur la ligne d'origine (x8195, z7894, x8267). Câbles du quartier : à passer à y66, dessous. Aimant allumé pour travailler ici.
+## Accès (y67, au-dessus du vide)
 
-## Réacteur à fission : x8266-8268 y68-71 z7878-7880 (formé, éteint, sans combustible, sodium chargé ; 5 mB de déchets)
+Avenue x8191-8199 jusqu'à z7975 ; pont x8200-8263 z7893-7895 ; accès x8266-8268 z7883-7892 ; plate-forme x8264-8270 z7876-7882. Briques, câbles à y66. Aimant allumé.
 
-| Quoi | Position |
-|---|---|
-| Assemblage combustible | 8267,69,7879 |
-| Barre de contrôle | 8267,70,7879 |
-| Port ouest, sodium | 8266,69,7879, entrée |
-| Port est, future dose | 8268,69,7879, entrée |
-| Port sud | 8267,69,7880, **output coolant** |
-| Port nord | 8267,69,7878, entrée |
-| 30 casings | le reste de la coque |
+## Grand réacteur (formé, **arrêté** le 01/01, déchets 183 820 mB = 44 %) : x8272-8278 y68-74 z7876-7882
 
-- Activé une fois le 26/12 (5 mB) : pic ~166 °C, 0 % de dégâts, 51 838 mB de sodium chauffés. Combustion en ~2,5 s. Aucun réservoir autour.
-- Dose : réservoir posé en 8269,69,7879, sortie vers l'ouest, puis repris.
-- Statistiques : 34 000 J/K, surface 6 m², rendement d'ébullition 1,0, max 1 mB/t, **limite 0,1 mB/t**.
-- Champ « Set Rate Limit » : saisie refusée avant le mod 1.5.2, à réessayer seulement sur demande du joueur.
-- Mode d'un port : configurator, accroupi + `use_on` ; cycle entrée → output waste → output coolant. Entrée = cadre vert d'eau.
-- Aucun tuyau ni câble (seulement les 2 entangloporteurs). Ne pas casser après activation (déchets).
+52 assemblages (max 52 mB/t), limite 0,1. Ports : 3 au sud 8274-8276,70,7882 (réfrigérant vers turbine) ; déchets 8275,69,7876 ; toit 8274 et 8276,74,7878 ; eau 8272,70,7879 ; combustible 8278,69,7879 (**bus d'export** sur le câble 8279,69,7879, face ouest : fuel, 4 vitesse, redstone « avec signal », suit la brique B). Adaptateurs A / T / L : 8278,70,7879 / 70,7877 / 71,7879. Plancher y67 x8271-8281 z7872-7890, câble ME y69 z7873 x8272-8279.
 
-## Sodium et sodium surchauffé (entangloporteurs privés, montés et testés le 26/12)
+## Ordinateur et fils (S6) : x8279-8281 z7876-7884
 
-- 8265,69,7879 (`sodium`) contre le port ouest : gaz face est (port) en sortie + éjection.
-- 8267,69,7881 (`shs`) contre le port sud : gaz face nord (port) en entrée.
-- Toutes les autres faces sur « rien » (bouton « effacer » en bas à droite de l'écran de faces, onglet par onglet : un entangloporteur neuf a des faces actives).
-- **La chaleur restante d'une dose chauffe le sodium sans combustible** (~5 J/mB : à 100 °C, ~500 000 mB restants). 64 000 mB chauffés en quelques minutes le 26/12, ensuite ~1 mB/t = le débit de la tour. Seulement chunk chargé (joueur près du réacteur).
+Coupures réussies à sec (31/12). **Répéteur** 8280,70,7878 : sans lui le signal T ne coupe pas, ne pas retirer.
+- Ordinateur `reacteur` 8281,70,7879 (bouton dessus), `startup.lua`. Comparateur 8280,70,7879, brique B 8279,70,7879, levier 8280,70,7881.
+- Modems : ordinateur (face nord), L (8279,71,7879), valve turbine (8279,70,7884). Casser l'ordinateur fait tomber son modem.
+- Eau : bus d'export (4 accélérations) 8271,70,7879, câble y69 x8271.
+- Câble du combustible : y66 x8271 → z7890 → x8279, montée z7883, jusqu'à 8279,69,7879.
+- Accès : brique provisoire 8281,68,7883 ; nord du comparateur : passerelle provisoire x8282 y69 z7876-7882, puis la retirer.
+- Saisie : clic sur le terminal (`pi_ui`), `text` de 110 caractères au plus, touche 257.
 
-## Tenue antiradiation (demande du joueur, 27/12)
+**Éclairage** : pont et plate-forme ont du glowstone dans le sol ; ajouté en 8272,67,7874, 8280,67,7882, 8280,67,7889, 8273,67,7890. Abri de briques retiré. Toits non éclairés.
+Marche : 1 mB/t = 109 °C, 4 = 137, 8 = 173 (tenu 10 min), 22 = 302. Changer de palier : Ctrl+T, `set palier N`, `startup`, bouton.
+Électricité : base non chargée, la prise ne reçoit que ~637 000 FE/t, soit ~12 mB/t soutenus ; au-delà la turbine se remplit et le programme bride à 0,1 ou coupe.
 
-**Avant tout travail dans ce quartier ou avec un gaz radioactif, porter les 4 pièces Mekanism** : `hazmat_mask`, `hazmat_gown`, `hazmat_pants`, `hazmat_boots`. Vérifier avec `pi_inventory` (armure). Pas complète : ne pas commencer.
+## Turbine (formée, à sec) : x8272-8278 y68-82 z7883-7889
 
-**Grand réacteur** (pas construit). Prêt depuis le 27/12 (S2) :
-- Plancher briques y67 x8271-8281 z7872-7890, sauf 8271,67,7873 (montée du câble).
-- Câble ME sous le sol : y66 x8194 z7894-7951, z7894 jusqu'à x8267, x8267 jusqu'à z7882, z7882 jusqu'à x8271, puis nord jusqu'à z7873 ; montée 8271,67-69 ; rangée y69 z7873 x8272-8279. ME testé ici (interface servie, retirée).
-- Chunks x8192-8271 z7872-7951 **non forcés** (le test a marché joueur sur place).
+18 pales, 5 bobines, 85 évents, 24 disperseurs, 20 condenseurs, mode « Idle » (ne pas changer). Vapeur 8274-8276,70,7883 ; énergie 8278,70,7886 avec prise de flux 8279,70,7886 (priorité 100) ; lecture 8278,70,7884. Eau : 26 tuyaux ultimes (x8273-8277 z7882 y79-80, puis x8274 et 8276 vers le toit du réacteur). 2e module à x+16.
 
-Grand réacteur : alimentation par le ME autorisée par paliers, conditions dans `plans/antimatiere.md`. Ce qui suit vaut pour le petit.
+## Poste des pastilles
 
-## Sécurité, avant toute nouvelle combustion (calculé, confirmé le 26/12 : pic ~166 °C)
+y69 z7875, d'ouest en est : QE `dechets`, tube (bras côté QE resté en « Push »), centrifugeuse, chambre Pu, réservoir basique, chambre Po, QE `po`. Fournisseurs bloquants 8277 (Pu) et 8279 (Po) en y69 z7874.
+- **Les QE ne prennent rien** (radiation) : le SNA de la mining dimension ne reçoit rien, pas de polonium. Refaire le SNA au réacteur = décision du joueur.
+- **Réservoir 8278 inutile** : le combustible usé reste dans la chambre Pu (2 000 mB, pleine). Il faut un `mekanism:radioactive_waste_barrel` (fabricable au ME).
+- Pu : patron posé en 8277 (1 poudre + 1 000 mB eau), requester 3 ligne 200 par 16 **décochée**. 10 pastilles au ME (sorties à la main). **Pas automatique** : tant que le tonneau manque et qu'il reste 2 000 mB d'eau dans la chambre (le fournisseur bloquant ne pousse rien).
+- Chambre Po : eau pleine et 2 poudres dedans.
+- Accès : faces nord sous les fournisseurs (les retirer pour ouvrir) ; face sud de la chambre Po : retirer la brique 8279,69,7876 et des briques provisoires x8282 y69. Les retirer après.
 
-- 1 mB de combustible = +29,4 °C. Dégâts à 927 °C, soit ~30 mB sans refroidissement. **Dose : 5 mB, jamais plus de 10**, dans un réservoir porté à la main. Ni tube, ni fournisseur, ni ME.
-- Sodium chargé avant le combustible, dose relue dans le réacteur, écran ouvert, SCRAM à 180 °C ou au moindre dégât. Pas de 2e dose au-dessus de 50 °C, ni après une annonce de redémarrage.
+## Petit réacteur : x8266-8268 y68-71 z7878-7880 (« Active », sans combustible : fait le `shs` à la demande)
+
+> Contrôlé 01/01 : 31 °C, dégâts 0 %, tonneau de déchets vide.
+
+Ports y69 : 8266 sodium entrée, 8268 combustible, sud output coolant, **nord output waste** → tonneau de déchets 8267,69,7877. Limite 0,1 mB/t. Ne pas casser.
+- Sodium : entangloporteurs 8265,69,7879 (`sodium`, sortie est) et 8267,69,7881 (`shs`, entrée nord).
+- Retour `shs` : entangloporteur 8269,68,7879 (`shs` privé ; gaz : dessus « sortie » + éjection, reste « rien ») → fournisseur 8269,69,7879 → ME. Câble ME 8270,69,7879.
+- Fournisseur : bloquant, verrou « jusqu'au retour du résultat », **patron 5 mB → 20 B posé** (ne pas mettre 40 B). Prouvé le 01/01.
+
+**Sécurité** : 1 mB = +29,4 °C, dégâts à 927 °C. Dose 5 mB (10 au plus). `shs` seulement au-dessus de 100 °C. Anomalie : retirer le patron, SCRAM.

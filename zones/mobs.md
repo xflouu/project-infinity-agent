@@ -19,7 +19,7 @@ Machines y68, façade sud. Épines de câble y66 z8013 et z8008. Allée z8018-80
 
 - Pour une machine en z : export y68 z-1, émetteur y68 z-2, import y67 sous la machine. Flux point entre chambre et fabricateur, 8 000 FE/t. Chunk Loading sur 8204 et 8210,68,8014.
 - **Stocks lus le 26/12/2026** : 107 crânes, 98 œufs, 1 382 souffles, 2 671 slimes.
-- **Wither** (mesuré le 26/12) : 15 s par simulation ; 8 étoiles sur les 36 premières ; précision 17,75 % à 42 données. Le bus garde 64 matrices d'avance : après l'arrêt, jusqu'à 64 simulations de plus. Sans façades pour l'instant.
+- **Wither** (mesuré le 26/12) : 15 s par simulation ; 8 étoiles sur les 36 premières ; précision 17,75 % à 42 données. Le bus garde 64 matrices d'avance : après l'arrêt, jusqu'à 64 simulations de plus. Colonnes de câble y68 façadées en briques, comme les autres chaînes (vu le 01/01) : aucun trou.
 - Matrices : requester 2, 128 par lots de 32. Elles consomment de l'argile (1 boule = 16).
 - Rangée z8004 : phantom + enderman à venir ; ghast et piglich iront au lot sud (pas construit).
 - Modèles ghast et enderman au ME. Enderman : seule source prévue de perles et d'end crystals, sans chambre aujourd'hui.

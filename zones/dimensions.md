@@ -22,6 +22,7 @@
 | 7 panneaux azurine | contrôleurs y256 : 8215,8183 ; 8231,8183 ; 8247,8183 ; 8215,8199 ; 8231,8199 ; 8215,8167 ; 8231,8167. Face vitrée y261 | 130 584 chacun, lu |
 | Leurs flux plugs | contrôleur z-1 | limite 800 000, Chunk Loading |
 
+- **SNA** (31/12) : y256 z8185, QE `dechets` 8196, SNA 8197, QE `po` 8198. Faces relues le 01/01, justes. **Ne reçoit rien et ne recevra rien** : radiation active, les QE refusent les déchets (`zones/nucleaire.md`).
 - Un panneau Void se construit **au-dessus** du contrôleur, un mineur en dessous.
 - Terrain : herbe plate à y255, pas de passerelle. Accès : portail 8192,68,8188 (clic droit) ↔ 8192,256,8188.
 - **Pose** : le Multibuilder refuse (« need 8 more Null Modifier », même avec 8 en inventaire). Poser au `pi_place` : contrôleur, plug, supports temporaires, croix y257, 4 colonnes à 4 cases ; puis bloc au centre de la croix + une marche, monter y258 et poser tout le dessus depuis (-2,0). Retirer ensuite les supports. 8215,8167 sert de modèle.
