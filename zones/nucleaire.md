@@ -43,7 +43,7 @@ y69 z7875, d'ouest en est : tube 8275, centrifugeuse 8276, chambre Pu 8277, tube
 
 ## SPS (formé, **en marche** le 01/01) : x8264-8270 y68-74 z7906-7912
 
-- Antimatière : 162 mB le 01/01, ~4,8 mB/min de jour. Cellule 1k : drive 8185 case 7.
+- Antimatière : 124 mB au ME le 02/01 (1 000 partis en pastille). Cellule 1k : drive 8185 case 7.
 - Port Po 8267,69,7906 ; port **sortie** 8265,71,7906 → interface 8265,71,7905 ; port énergie 8270,71,7909 (bobine 8269,71,7909) ; flux point 8271,71,7909 : **2 200 000, priorité -10** (la base passe avant).
 - **SNA 2** 8280,71,7873 : en marche de jour, mode redstone « sans signal ».
 - **Émetteur** 8279,71,7873 face est (câbles 8279,70-71) : seuil 999 999 999 999, **sans filtre**, n'émet pas. Reste : mettre l'antimatière en filtre (glisser depuis JEI, geste joueur) et seuil 2 300.

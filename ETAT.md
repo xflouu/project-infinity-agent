@@ -1,29 +1,26 @@
 # État actuel
 
-Vu le 02/01/2027. Enchaînement arrêté par le joueur ; prochaine action : finir E3 quand l'antimatière le permet.
+Vu le 02/01/2027. Grand réacteur réarmé par la session E3 (dégâts 0 %, déchets 0) ; portail non revérifié. Prochaine action : finir `plans/runes-essences.md` (arrêté par le joueur le 02/01 ; ardoises passées par la compressed slate, **non testé** : **contrôler d’abord** 1 `compressed_slate` + 9 `blankslate`, la ligne black iron en dépend) ; E3 reprend quand le ME a 2 pastilles d'antimatière.
 
 ## Où on en est
 
 - **Étape du plan** : étape 4 pour les mineurs (T6), étape 3 pour le tamis (T3) et 2 pour le crusher (T2). Paliers : `progression.md`.
 - Finis : Fonte, Chimie, Blackstone, HDPE, sang, alliage, T6, M4c (`zones/empowerer.md`), mana/terrasteel (01/01, ~1 140 mana/s)
-- **Prochains lots** (de vraies usines ; étude d'abord) :
-  - Finis : tour des anciennes usines, 4 mobs, `plans/gestes.md` (01/01).
 - **Supremium : fini** (01/01), commande de 8 au ME sans geste, stock 16 (`plans/supremium.md`).
 - **Mineur T7** (`plans/mineur-t7.md`, décidé 27/12) : il remplace le T6 dès que possible ; antimatière oui (SPS à sa place sur la maquette).
   - M5b et lot restes finis. Reste : tenue du portail après redémarrage (`zones/magie.md`).
   - **Préparation M7** : pièces du T7 au ME sauf shining. **Crafter 7×7 posé et prouvé (01/01)** par PackagedAuto (`zones/crafts.md`). Reste à encoder le mineur au 1er `shining_alloy_block`.
   - Chunks cœur AE2 et câble x8194 forcés (`plans/chunks.md`).
   - Mineur à uranium : `zones/arrivee.md`, arrêt à 16 000 lingots.
-  - **Antimatière** : **SPS en marche** (01/01), antimatière au ME sans geste, réacteur au palier 52. Reste : filtre de l’émetteur 8279,71,7873 (glisser l’antimatière depuis JEI, **geste joueur**) puis seuil 2 300. E3 **pas fini** (`plans/sps.md`) : attend l’antimatière (785 mB le 01/01 au soir, ~4,8 mB/min de jour ; 2 216 requis).
+  - **Antimatière** : SPS en marche. E3 **pas fini** (`plans/sps.md`) : 1re pastille faite, patrons pastille et nucléosynthétiseur posés ; 2e pastille pas encore faite (1 au ME, requester 4 ligne 6 cochée) ; ~124 mB au ME au relevé précédent du 02/01 (+11 mB en ~5 min, nuit en partie), encore ~1 100 mB à produire (~8 h, calculé). Reste aussi : filtre de l'émetteur 8279,71,7873 (**geste joueur**, JEI) puis seuil 2 300.
   - **Agrandir tout goulot sans redemander** (joueur, 27/12).
-- **Alliage thermonucléaire : fini** (01/01), 19 blocs (`zones/chimie.md`). Petit réacteur « Active » sans combustible.
+- **Alliage thermonucléaire : fini** (01/01) (`zones/chimie.md`).
 - Tamis : arrêts par seuils testés (`zones/gravier.md`).
 
 ## M6 du T7 : fini (01/01)
 
 - Pastilles Po et Pu autonomes : chunks du réacteur et de la turbine forcés (décision du joueur), requester 3 (Po décoché depuis le SPS, Pu 80), +16 de chaque en 5 min, joueur à la base (`zones/nucleaire.md`).
 - Après un redémarrage du serveur, réarmer au bouton. Les deux lignes peuvent tenir 2 CPU sur 3.
-- M7, `plans/sps.md` : E1 et E2 finies (01/01). E3 : cristalliseur posé, thermonucléaire prouvé.
 
 ## Chiffres
 
@@ -54,7 +51,9 @@ Vu le 02/01/2027. Enchaînement arrêté par le joueur ; prochaine action : fini
 
 ## Chantiers ouverts
 
-- Blocage black iron **réparé** (01/01) : pain sur l'autel de sang ; ligne recochée, CPU 8184 et 8189 ouverts aux requesters. `livingwood_log` coincé 52 min le même jour : cause non cherchée.
+- Lot `plans/sang-pots.md` : B fini (26 pots ultra, tiroirs pleins) ; A repris dans `plans/runes-essences.md` : patrons changés, runes pas encore posées.
+
+- CPU 8184 et 8189 ouverts aux requesters (01/01). `livingwood_log` coincé 52 min le même jour : cause non cherchée.
 
 
 ## Fiches de zone

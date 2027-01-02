@@ -40,8 +40,8 @@ y68 : 8181 usine d'infusion, 8182 chambre B, 8183 chambre A. Fournisseurs z8052 
 - Faces (avant = sud) : E/S + éj. en sortie ; usine : dessous « extra » ; A, B : fluide et objets en entrée.
 - **01/01** : 8 blocs en ~3 min 30. Usine d’infusion Ultimate, 16 vitesse + 16 énergie (A, B aussi) ; flux 8184,z8052 aussi à 100k.
 ## Antimatière (E3) : z8051
-- Cristalliseur 8185,68,8051 (sud : gaz in, pastille out) ; fournisseur 8185,68,8052 **vide** (montée y67) ; flux 8185,68,8050 (100k).
-- Nucléosynthétiseur : réservé 8187,68,8051.
+- Cristalliseur 8185,68,8051 (sud : gaz in, pastille out) ; fournisseur 8185,68,8052 : patron 1 000 mB → 1 `pellet_antimatter` ; flux 8185,68,8050 (100k)
+- Nucléosynthé : 8187,68,8051.
 ## Combustible : z8076-8079 (**jamais au réacteur**)
 **Pas de sol en z8082-8084**.
 Y68 z8077-8079 : usine yellow cake 8184, centrifugeuse 8180,z8077 (6 vitesse + 4 énergie, « sans signal »), interface 8180,z8076, énergie y69 z8078, eau y69 z8079.

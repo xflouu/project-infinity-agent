@@ -2,7 +2,10 @@
 
 > **Contrôlé sur la carte : oui, le 27/12/2026** ; pots nether relus le 01/01/2027. Autres cultures reprises des notes.
 
-Pots élite y69 sur tiroirs y68, façade sud. Allée z8144-8148.
+**26 pots ultra à entonnoir** y69 sur tiroirs y68 (02/01, relus un à un), façade sud. Allée z8144-8148. Patron du pot ultra en matrice (star + 2 blocs de diamant + pot élite à entonnoir).
+- Pose : un pot à la fois (casser, ramasser, ranger, `pi_ae_get` 1 ultra, poser, attendre 10 ticks, terre, graine, relire). La canne se met par l'écran (shift-clic). Inventaire plein = terre et graine perdues de vue.
+- **Tiroirs pleins (02/01)** : les pots gardent leur production (feu, air, eau, terre élémentaire, nether). Débit non mesurable ; terre +39 en 5 min. Agrandir le stockage avant d'ajouter des pots.
+- Vu en jeu, autre que le tableau : 8183,8140 = cactus ; 8184 et 8185,8140 = chêne (8184 était vide, graine remise).
 
 | z | x | Culture |
 |---|---|---|

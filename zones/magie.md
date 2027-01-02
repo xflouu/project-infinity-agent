@@ -13,14 +13,14 @@
 | Bus d'import | 8178,69,7982, face bas | câble depuis 8178,69,7981 |
 
 - Agrandir : même motif (x8185, 8183 ; pâquerette sud).
-- Ancienne chaîne du seau démontée (01/01) ; place libre 8186-8189 z7996.
+- Place libre 8186-8189 z7996.
 
 ## Ramassage, mana, infusion (M5b3-4)
 
 - **Routeur 2** 8183,68,7985 + import 8182 : 2 aspirateurs en liste **blanche** (pâquerette, seau, endoflame, runes, terrasteel ; dragonstone_block, élémentium). Un module neuf est en liste noire.
 - Bassins C 8177,68,7988, A 8179, B 8185 ; relais C→A 8177,68,7987 (coupé sous ~333 000), A→B 8179,68,7987.
 - **Champ** : 23 endoflames y68 + 23 sur terre y69, x8180-8184 z7992-7996. Diffuseurs bas 8177 (sans lentille), 8179 et 8185,68,7994, 8178,68,7992 ; hauts 8179 et 8185,70,7993, 8178 et 8186,70,7995 (décalés). **7 avec `lens_power`** (8 en tout). Est → B, ouest → A (bas z7992 → C). Agrandir : même motif dans un autre module, pas de 3e étage.
-- **Débit** : ~1 140 mana/s (01/01, 245 s) ; ~840 sans lentilles. Terrasteel en 45 s, bassins pleins.
+- **Débit** : ~1 140 mana/s (01/01). Terrasteel en 45 s, bassins pleins.
 - **Lecture** : baguette mode Function, viser un bassin ; barre teintée sur toute la largeur = **pleine** (sombre ≠ vide, le vide est gris).
 - **Charbon** : export `minecraft:coal` 8182,67,7997 → distributeur 8182,68,7997, clock 8183 **9/9**. Arrêt C (~90 %) : comparateur 8177,68,7989 → poudres → répéteur 8181,68,7997 ; arrêt et reprise vus à 9/9 (01/01).
 - Infusion : fournisseur 8176,69,7988 bloquant (dont `grass`→`grass_seeds`, herbe au ME non renouvelée) ; dropper 8177,69,7988 ; routeur 1 8176,68,7986 → import 8176,68,7985 (filtre : 6 objets dont graines d'herbe).
@@ -46,16 +46,16 @@
 - Dropper 8182,69,7991 (face nord) + clock ; fournisseur 8181,69,7991 bloquant : `mana_diamond_block` → `dragonstone_block` ; 2 `manasteel` → `elementium_ingot`. Personnage loin, sinon il ramasse la sortie.
 - Refermé : baguette (Function) sur le cœur. Tenue après redémarrage : à vérifier au prochain.
 
-## Blood Magic : ardoises (finie)
+## Blood Magic : ardoises (patrons changés 02/01, non testés ; black iron en dépend)
 
 | Quoi | Position | Réglage |
 |---|---|---|
 | Autel palier 3 | 8167,69,7989 | 8 runes y68, 20 y67, piliers aux coins |
 | Virtual Sacrificer | 8171,68,7989 | dragon Self Aware, lié |
 | Point de flux / export | 8172,68,7989 (100 000) / 8171,67,7989 haut | `end_prediction` |
-| Fournisseur | 8166,69,7989 | bloquant « redstone bas » ; `stone`→`blankslate` |
-| Import | 8168,69,7989 ouest | `blankslate`, vitesse |
+| Fournisseur | 8166,69,7989 | bloquant « redstone bas » ; **`stone_1`→`compressed_slate`** (02/01, jamais commandé) |
+| Import | 8168,69,7989 ouest | `compressed_slate`, `infusedslate`, vitesse ; **jamais `blankslate`** |
 | Comparateurs | 8167, 8166,69,7988 | autel → fournisseur ; redstone z7987 |
 
-9 `blankslate` → 1 `compressed_slate` (matrice). 32 LP/s, chunk forcé. **Jamais de dague** (joueur) ; retirer l’objet perd la progression.
-- **Autel muet** (« no status ») : viser l'autel, l'objet posé est affiché. Un **pain** posé dessus (01/01) bloquait tout ; le retirer au clic main vide.
+Matrice (02/01) : 1 `compressed_slate` → 9 `blankslate` ; `blankrune` (orbe T1). Chantier : `plans/runes-essences.md`. Chunk forcé. **Jamais de dague** (joueur) ; retirer l’objet perd la progression.
+- **Autel muet** : un objet posé dessus bloque tout ; le retirer au clic main vide.

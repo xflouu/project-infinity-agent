@@ -122,5 +122,7 @@ Matières d'E3 (à lire au ME dès E1) : 216 `enriched_thermonuclear` = 216 `enr
 ### E3 (01/01) : **pas fini**
 - Prouvé sans geste : 24 `compressed_enriched_thermonuclear` commandés et reçus. 19 blocs thermo au ME.
 - Posé : cristalliseur 8185,68,8051 (réglé), fournisseur 8185,68,8052 (**vide**), flux 8185,68,8050 (100 000). Nucléosynthétiseur réservé en 8187,68,8051.
-- Antimatière 119 → 162 mB en 9 min : ~7 h de jour avant 2 216.
-- **Amorçage** (une fois par objet neuf, sans le joueur ; sortie factice de `recherches.md` aussi possible) : à 1 000 mB, réservoir rempli au terminal → cristalliseur → 1 pastille → encoder (entrée : clic droit au réservoir). Puis commander la 2e pastille et le nucléosynthétiseur (encoder sa table 3×3), le poser avec fournisseur 8187,z8052 et flux 8187,z8050, y faire 1 `compressed_enriched_shining` à la main (9 mB), encoder, puis le patron du bloc à l’infuseur (fournisseur avancé 8181 : bloc thermo S, 4 compressés D). Puis la commande de 6 blocs.
+- **02/01** : réacteur réarmé (dégâts 0 %, déchets 0). **1re pastille faite sans geste** (amorçage : sortie factice `cyclic:emerald_sword`, commande, annulation). Patron pastille (1 000 mB → 1) dans le fournisseur 8185,68,8052 ; patron de table du nucléosynthétiseur (`mekanism:antiprotonic_nucleosynthesizer`) en matrice.
+- Requester 4, ligne 6 : `pellet_antimatter` stock 2 (1 au ME) : la 2e se fait seule à 1 000 mB. **La décocher dès que le nucléosynthétiseur est commandé** (sinon elle reprend 2 000 mB avant le shining).
+- Antimatière au ME : 124 mB (+11 en ~5 min, nuit en partie).
+- **Suite** : commander le nucléosynthétiseur, décocher la ligne 6, le poser 8187,68,8051 (fournisseur 8187,z8052, flux 8187,z8050), encoder `compressed_enriched_shining` (amorçage par sortie factice, 9 mB), puis le bloc à l'infuseur (fournisseur avancé 8181 : bloc thermo S, 4 compressés D), puis commander 6 blocs. Puis patron du mineur T7 (`zones/crafts.md`).
